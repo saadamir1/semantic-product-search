@@ -23,6 +23,11 @@ def ndcg_at_k(ranked_labels: list[str], ideal_labels: list[str], k: int = 10) ->
     return dcg(ranked) / denom
 
 
+def ndcg(ranked_labels: list[str], ideal_labels: list[str]) -> float:
+    k = max(len(ranked_labels), len(ideal_labels), 1)
+    return ndcg_at_k(ranked_labels, ideal_labels, k=k)
+
+
 def mrr(ranked_labels: list[str], positive: str = "E") -> float:
     for idx, label in enumerate(ranked_labels, start=1):
         if str(label).strip().upper()[:1] == positive:

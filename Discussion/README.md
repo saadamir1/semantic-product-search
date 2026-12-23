@@ -10,3 +10,5 @@
 - README-only was not enough. Added a package, tests, ESCI sample seed, and a ranking eval CLI.
 - Last local run on 60 US test queries: MiniLM nDCG@10 0.7258, hybrid+rerank 0.7278. BM25 was 0.7048.
 - Hybrid RRF did not beat MiniLM alone on this sample. Keep that visible.
+- Fine-tuned MiniLM-L6 CE on ESCI train. Full US test, 8,956 queries: BM25 nDCG 0.8166, MiniLM 0.8287, hybrid 0.8295, hybrid+CE 0.8397.
+- Judged-list ranking is not Amazon full-catalog nDCG. Keep that limit visible.

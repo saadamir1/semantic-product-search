@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ssearch"
-version = "2.0.0"
-description = "Hybrid BM25 + MiniLM product search on Amazon ESCI."
+version = "2.1.0"
+description = "Hybrid BM25 + MiniLM product search on Amazon ESCI, with an ESCI-tuned cross-encoder."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Saad Amir" }]

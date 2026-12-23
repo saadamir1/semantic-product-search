@@ -1,0 +1,35 @@
+{
+  "split": "us_test_full",
+  "n_queries": 8956,
+  "n_judgments": 181701,
+  "task": "ESCI Task 1 ranking over judged products",
+  "gains": "E=1.0 S=0.1 C=0.01 I=0.0",
+  "rerank_model": "D:\\MYAPPS\\uni-portfolio\\semantic-product-search\\models\\esci-minilm-ce",
+  "score_all_judged": true,
+  "systems": {
+    "bm25": {
+      "ndcg": 0.8166,
+      "ndcg@10": 0.6889,
+      "mrr": 0.7428,
+      "exact_recall@10": 0.6601
+    },
+    "minilm": {
+      "ndcg": 0.8287,
+      "ndcg@10": 0.7101,
+      "mrr": 0.7696,
+      "exact_recall@10": 0.6745
+    },
+    "hybrid": {
+      "ndcg": 0.8295,
+      "ndcg@10": 0.7109,
+      "mrr": 0.7741,
+      "exact_recall@10": 0.6782
+    },
+    "hybrid_rerank": {
+      "ndcg": 0.8397,
+      "ndcg@10": 0.7269,
+      "mrr": 0.7938,
+      "exact_recall@10": 0.6887
+    }
+  }
+}

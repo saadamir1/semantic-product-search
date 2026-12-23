@@ -1,8 +1,12 @@
 # Semantic Product Search
 
-Hybrid ranking on the Amazon Shopping Queries (ESCI) dataset. BM25, MiniLM, reciprocal rank fusion, and an optional MiniLM cross-encoder.
+Hybrid ranking on the Amazon Shopping Queries (ESCI) dataset.
 
-The saved notebook scores and the new CLI scores are different runs. They are not mixed.
+Last year: BM25, MiniLM, reciprocal rank fusion, and an MS MARCO MiniLM cross-encoder.
+
+This upgrade keeps that stack and adds an ESCI fine-tune of the same MiniLM-L6 cross-encoder, plus a full US test eval.
+
+Notebook scores, the 60-query sample, and the full test run are different measurements. They are not mixed.
 
 ## Notebook results
 
@@ -18,11 +22,28 @@ From `semantic-product-search.ipynb` evaluation output:
 
 Those notebook labels used E 1.0, S 0.7, C 0.3, I 0.0. Recall@k in that output is near zero, so it should not be described as high-recall retrieval.
 
-## Measured ranking eval
+## Full US test eval
 
-Last local run: 60 US test queries, 1,227 judged products, ESCI Task 1 gains E=1.0, S=0.1, C=0.01, I=0.0.
+Last local run: 8,956 US test queries, 181,701 judged products, `small_version=1`.
 
 This ranks the judged products for each query. It is not a full-catalog search.
+
+Gains: E=1.0, S=0.1, C=0.01, I=0.0. `ndcg` is full-list nDCG. The reranker scores every judged product.
+
+| System | nDCG | nDCG@10 | MRR | Exact recall@10 |
+|---|---|---|---|---|
+| BM25 | 0.8166 | 0.6889 | 0.7428 | 0.6601 |
+| MiniLM | 0.8287 | 0.7101 | 0.7696 | 0.6745 |
+| Hybrid RRF | 0.8295 | 0.7109 | 0.7741 | 0.6782 |
+| Hybrid + ESCI MiniLM-L6 CE | 0.8397 | 0.7269 | 0.7938 | 0.6887 |
+
+The fine-tuned cross-encoder is ahead of BM25, MiniLM, and hybrid fusion on this split.
+
+Amazon's published Task 1 English BM25 nDCG of 0.675 is a full-catalog number. Do not compare it to the judged-list scores above.
+
+## 60-query sample
+
+Earlier sample run, off-the-shelf MS MARCO reranker, n=60:
 
 | System | nDCG@10 | MRR | Exact recall@10 |
 |---|---|---|---|
@@ -31,14 +52,13 @@ This ranks the judged products for each query. It is not a full-catalog search.
 | Hybrid RRF | 0.7142 | 0.7657 | 0.6507 |
 | Hybrid + rerank | 0.7278 | 0.7685 | 0.6619 |
 
-MiniLM is ahead of BM25 on this sample. Hybrid fusion did not beat MiniLM alone. Rerank gave the best nDCG@10.
-
 ## What it does
 
 1. Download the ESCI examples parquet and join US product titles.
 2. Rank judged products with BM25, MiniLM, hybrid RRF, and optional cross-encoder rerank.
-3. Score nDCG@10, MRR, and exact recall@10.
-4. Search the small sample catalog from the CLI.
+3. Fine-tune `cross-encoder/ms-marco-MiniLM-L-6-v2` on ESCI US train pairs.
+4. Score full-list nDCG, nDCG@10, MRR, and exact recall@10.
+5. Search the small sample catalog from the CLI.
 
 ## Run
 
@@ -48,18 +68,21 @@ cd semantic-product-search
 pip install -r requirements.txt
 $env:PYTHONPATH = "src"
 python -m ssearch.cli seed
-python -m ssearch.cli eval --rerank
+python -m ssearch.cli train --n-queries 4000 --max-pairs 80000 --epochs 1
+python -m ssearch.cli eval --split test --rerank --score-all --finetuned
 python -m ssearch.cli search "1/4 zip pullover women"
 pytest -q
 ```
+
+Fine-tune writes `models/esci-minilm-ce`. Full products parquet is about 1.1 GB and is not stored in git. Place it under `data/raw/` or `D:\temp\esci\`.
 
 The original notebook is still `semantic-product-search.ipynb`.
 
 ## Limits
 
 - Notebook scores are from the saved Kaggle/BERT run, not a fresh retrain on this machine.
-- The CLI eval uses a 60-query US test sample, not the full ESCI test set.
-- Full products parquet is about 1.1 GB and is not stored in git.
+- CLI eval ranks judged products, not the full catalog.
+- Fine-tuned weights are trained locally and are not stored in git.
 - No hosted demo.
 
 Sources: [`data/public/SOURCES.md`](data/public/SOURCES.md).

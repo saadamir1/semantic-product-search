@@ -8,4 +8,4 @@ Amazon Shopping Queries Dataset (ESCI), KDD Cup 2022.
 - This repo stores only a small US test sample of judged query–product rows after seed.
 - License: Apache 2.0, as published by Amazon Science.
 
-Do not commit the full parquet files.
+Full US test and train jsonl caches live under `data/raw/` after `eval --split test` or `train`. Do not commit the parquet files or those jsonl caches.

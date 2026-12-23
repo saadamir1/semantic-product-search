@@ -6,6 +6,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
 PUBLIC_DIR = ROOT / "data" / "public"
@@ -203,3 +205,97 @@ def load_sample(path: Path | None = None) -> list[dict]:
             if line:
                 rows.append(json.loads(line))
     return rows
+
+
+def split_cache_path(split: str, n_queries: int | None = None) -> Path:
+    if n_queries is None:
+        return RAW_DIR / f"esci_us_{split}.jsonl"
+    return RAW_DIR / f"esci_us_{split}_{n_queries}.jsonl"
+
+
+def load_titles() -> dict[str, dict[str, str]]:
+    import pandas as pd
+
+    _, products_path = ensure_parquet()
+    if products_path is None:
+        raise FileNotFoundError(
+            "Full ESCI products parquet is required for train/test splits. "
+            "Place shopping_queries_dataset_products.parquet under data/raw or D:\\temp\\esci."
+        )
+    products = pd.read_parquet(
+        products_path,
+        columns=["product_id", "product_locale", "product_title", "product_brand", "product_color"],
+    )
+    us = products[products["product_locale"] == "us"]
+    out: dict[str, dict[str, str]] = {}
+    for row in us.itertuples(index=False):
+        title = "" if pd.isna(row.product_title) else str(row.product_title)
+        brand = "" if pd.isna(row.product_brand) else str(row.product_brand)
+        color = "" if pd.isna(row.product_color) else str(row.product_color)
+        text = " ".join(part for part in (title, brand, color) if part).strip()
+        out[str(row.product_id)] = {"title": title, "text": text or title}
+    return out
+
+
+def build_split(split: str, n_queries: int | None = None, seed: int = 13) -> Path:
+    """Write judged US Task-1 queries with titles. n_queries=None keeps the full split."""
+    import pandas as pd
+
+    examples_path, _ = ensure_parquet()
+    titles = load_titles()
+    examples = pd.read_parquet(examples_path)
+    frame = examples[
+        (examples["product_locale"] == "us")
+        & (examples["small_version"] == 1)
+        & (examples["split"] == split)
+    ]
+    ids = list(dict.fromkeys(frame["query_id"].tolist()))
+    if n_queries is not None and n_queries < len(ids):
+        rng = np.random.default_rng(seed)
+        ids = rng.choice(ids, size=n_queries, replace=False).tolist()
+    chosen = set(int(qid) for qid in ids)
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    path = split_cache_path(split, n_queries)
+    grouped: dict[int, dict] = {}
+    for row in frame.itertuples(index=False):
+        query_id = int(row.query_id)
+        if query_id not in chosen:
+            continue
+        product_id = str(row.product_id)
+        meta = titles.get(product_id)
+        if not meta or not meta["text"]:
+            continue
+        bucket = grouped.setdefault(
+            query_id,
+            {"query_id": query_id, "query": str(row.query), "products": []},
+        )
+        bucket["products"].append(
+            {
+                "product_id": product_id,
+                "label": str(row.esci_label),
+                "title": meta["title"],
+                "text": meta["text"],
+            }
+        )
+    with path.open("w", encoding="utf-8") as handle:
+        for query_id in sorted(grouped):
+            if grouped[query_id]["products"]:
+                handle.write(json.dumps(grouped[query_id], ensure_ascii=False) + "\n")
+    return path
+
+
+def load_jsonl(path: Path) -> list[dict]:
+    rows = []
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def load_split(split: str, n_queries: int | None = None, seed: int = 13) -> list[dict]:
+    path = split_cache_path(split, n_queries)
+    if not path.exists():
+        build_split(split, n_queries=n_queries, seed=seed)
+    return load_jsonl(path)
