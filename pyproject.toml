@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssearch"
+version = "2.0.0"
+description = "Hybrid BM25 + MiniLM product search on Amazon ESCI."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Saad Amir" }]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "pyarrow>=14",
+  "rank-bm25>=0.2.2",
+]
+
+[project.optional-dependencies]
+ml = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+ssearch = "ssearch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

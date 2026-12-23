@@ -1,0 +1,28 @@
+{
+  "n_queries": 60,
+  "n_judgments": 1227,
+  "task": "ESCI Task 1 ranking over judged products",
+  "gains": "E=1.0 S=0.1 C=0.01 I=0.0",
+  "systems": {
+    "bm25": {
+      "ndcg@10": 0.7048,
+      "mrr": 0.7761,
+      "exact_recall@10": 0.6394
+    },
+    "minilm": {
+      "ndcg@10": 0.7258,
+      "mrr": 0.79,
+      "exact_recall@10": 0.6633
+    },
+    "hybrid": {
+      "ndcg@10": 0.7142,
+      "mrr": 0.7657,
+      "exact_recall@10": 0.6507
+    },
+    "hybrid_rerank": {
+      "ndcg@10": 0.7278,
+      "mrr": 0.7685,
+      "exact_recall@10": 0.6619
+    }
+  }
+}

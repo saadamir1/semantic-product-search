@@ -1,11 +1,6 @@
-torch
-transformers
-gradio
-pandas
 numpy
-scikit-learn
-matplotlib
-seaborn
-nltk
-tqdm
-gensim
+pandas
+pyarrow
+rank-bm25
+sentence-transformers
+pytest
