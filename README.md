@@ -14,7 +14,7 @@ A ranking repo is judged on a real query set and a metric that can fail. This ke
 
 Kept: BM25, MiniLM, RRF, MiniLM-L6 cross-encoder, ESCI US judged lists.
 
-Set aside: full-catalog Amazon search, a hosted demo, and mixing notebook nDCG with the judged-list run. The CLI `search` command is the local demo on the sample catalog.
+Set aside: full-catalog Amazon search, a hosted demo, and mixing notebook nDCG with the judged-list run. The local Flask page compares BM25, MiniLM, hybrid RRF, and the fine-tuned cross-encoder on the sample catalog.
 
 ## Notebook results
 
@@ -66,7 +66,7 @@ Earlier sample run, off-the-shelf MS MARCO reranker, n=60:
 2. Rank judged products with BM25, MiniLM, hybrid RRF, and optional cross-encoder rerank.
 3. Fine-tune `cross-encoder/ms-marco-MiniLM-L-6-v2` on ESCI US train pairs.
 4. Score full-list nDCG, nDCG@10, MRR, and exact recall@10.
-5. Search the small sample catalog from the CLI.
+5. Search the small sample catalog from the CLI or the local Flask page.
 
 ## Run
 
@@ -79,8 +79,11 @@ python -m ssearch.cli seed
 python -m ssearch.cli train --n-queries 4000 --max-pairs 80000 --epochs 1
 python -m ssearch.cli eval --split test --rerank --score-all --finetuned
 python -m ssearch.cli search "1/4 zip pullover women"
+python app.py
 pytest -q
 ```
+
+Open `http://127.0.0.1:5002`. Compare mode shows the four ranking stages on the same query. This is the sample catalog, not full Amazon search.
 
 Fine-tune writes `models/esci-minilm-ce`. Full products parquet is about 1.1 GB and is not stored in git. Place it under `data/raw/` or `D:\temp\esci\`.
 
@@ -91,7 +94,7 @@ The original notebook is still `semantic-product-search.ipynb`.
 - Notebook scores are from the saved Kaggle/BERT run, not a fresh retrain on this machine.
 - CLI eval ranks judged products, not the full catalog.
 - Fine-tuned weights are trained locally and are not stored in git.
-- No hosted demo.
+- Flask demo is local only, on the sample catalog.
 
 Sources: [`data/public/SOURCES.md`](data/public/SOURCES.md).
 

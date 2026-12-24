@@ -28,3 +28,10 @@
 
 - README Why this shape added. No retrain.
 - `pytest -q` after the README polish.
+
+## 24 Dec 2026 — Flask compare demo
+
+- Added `app.py` and `templates/index.html`. Port 5002.
+- Flask added to `requirements.txt`.
+- No retrain. Full-test scores unchanged.
+- `pytest -q`: 8 passed.

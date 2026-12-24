@@ -17,3 +17,5 @@
 
 - Full US test eval already matches the RAG bar: real split, ablation table, honest task limit.
 - README now has a Why this shape section. No new train. Full-catalog search stays out of scope.
+- Added a local Flask page that compares BM25, MiniLM, hybrid RRF, and hybrid+CE on the sample catalog, with stage latency.
+- Set aside full-catalog Amazon search, SPLADE, and a hosted demo.

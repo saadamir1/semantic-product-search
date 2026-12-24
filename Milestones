@@ -5,3 +5,4 @@
 3. 23 Dec 2026 — Package + ESCI sample eval. MiniLM nDCG@10 0.7258, hybrid+rerank 0.7278, n=60.
 4. 23 Dec 2026 — ESCI MiniLM-L6 CE fine-tune. Full US test n=8956. Hybrid+CE nDCG 0.8397, nDCG@10 0.7269.
 5. 24 Dec 2026 — README Why this shape. Scores unchanged. Judged-list eval stays the product.
+6. 24 Dec 2026 — Local Flask compare page on port 5002. Stage latency. Sample catalog only.
