@@ -8,6 +8,14 @@ This upgrade keeps that stack and adds an ESCI fine-tune of the same MiniLM-L6 c
 
 Notebook scores, the 60-query sample, and the full test run are different measurements. They are not mixed.
 
+## Why this shape
+
+A ranking repo is judged on a real query set and a metric that can fail. This keeps last year's BM25 + MiniLM + RRF stack, then fine-tunes the MiniLM cross-encoder on ESCI pairs.
+
+Kept: BM25, MiniLM, RRF, MiniLM-L6 cross-encoder, ESCI US judged lists.
+
+Set aside: full-catalog Amazon search, a hosted demo, and mixing notebook nDCG with the judged-list run. The CLI `search` command is the local demo on the sample catalog.
+
 ## Notebook results
 
 From `semantic-product-search.ipynb` evaluation output:

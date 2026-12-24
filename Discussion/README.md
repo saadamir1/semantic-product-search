@@ -12,3 +12,8 @@
 - Hybrid RRF did not beat MiniLM alone on this sample. Keep that visible.
 - Fine-tuned MiniLM-L6 CE on ESCI train. Full US test, 8,956 queries: BM25 nDCG 0.8166, MiniLM 0.8287, hybrid 0.8295, hybrid+CE 0.8397.
 - Judged-list ranking is not Amazon full-catalog nDCG. Keep that limit visible.
+
+## 24 Dec 2026
+
+- Full US test eval already matches the RAG bar: real split, ablation table, honest task limit.
+- README now has a Why this shape section. No new train. Full-catalog search stays out of scope.

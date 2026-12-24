@@ -23,3 +23,8 @@
 - `python -m ssearch.cli eval --split test --rerank --score-all --finetuned`: BM25 nDCG 0.8166, MiniLM 0.8287, hybrid 0.8295, hybrid+CE 0.8397.
 - `pytest -q`: 7 passed.
 - Fine-tuned weights stay in `models/esci-minilm-ce` (~91 MB). Not committed.
+
+## 24 Dec 2026
+
+- README Why this shape added. No retrain.
+- `pytest -q` after the README polish.
