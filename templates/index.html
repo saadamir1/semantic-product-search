@@ -4,49 +4,137 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Semantic Product Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b0d10;
-      --card: #14181e;
-      --text: #eef3f7;
-      --muted: #93a1b0;
-      --line: #2a333d;
-      --accent: #7eb6ff;
+      color-scheme: light;
+      --bg: #eef2f6;
+      --bar: #0f2744;
+      --card: #ffffff;
+      --text: #122033;
+      --muted: #5b6b7c;
+      --line: #d5dee8;
+      --amber: #d97706;
+      --amber-ink: #1a1208;
+      --lane: #f7fafc;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    main { max-width: 1120px; margin: 0 auto; padding: 36px 20px 56px; }
-    .eyebrow { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; }
-    h1 { font-size: 1.85rem; font-weight: 620; margin: 0 0 8px; }
-    .lead { color: var(--muted); margin: 0 0 22px; line-height: 1.5; }
-    form { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: var(--bar);
+      color: #f4f7fb;
+      padding: 18px 20px 16px;
+    }
+    header .wrap, main { max-width: 1180px; margin: 0 auto; }
+    .eyebrow {
+      color: #f0c27a;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+    h1 { font-size: 1.55rem; font-weight: 700; margin: 0 0 6px; }
+    .lead { color: #c5d2e0; margin: 0; line-height: 1.45; max-width: 46rem; }
+    main { padding: 22px 20px 56px; }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 180px auto;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 10px;
+    }
     input, select, button, .chip { font: inherit; }
     input, select {
-      background: var(--card); color: var(--text); border: 1px solid var(--line);
-      border-radius: 12px; padding: 13px 14px;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 12px 12px;
     }
-    button, .chip { border-radius: 12px; cursor: pointer; }
-    button[type="submit"] { background: var(--accent); color: #081018; border: 0; padding: 0 18px; font-weight: 650; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .chip { color: var(--text); border: 1px solid var(--line); padding: 7px 11px; text-decoration: none; }
-    .error { color: #e2b56a; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 22px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
-    h2 { font-size: 0.95rem; margin: 0 0 4px; }
-    .meta { color: var(--muted); font-size: 0.82rem; margin: 0 0 10px; }
-    ol { margin: 0; padding-left: 18px; }
-    li { margin: 0 0 10px; line-height: 1.35; }
-    .pid { color: var(--muted); font-size: 0.78rem; }
+    button, .chip { cursor: pointer; }
+    button[type="submit"] {
+      background: var(--amber);
+      color: var(--amber-ink);
+      border: 0;
+      border-radius: 2px;
+      padding: 0 18px;
+      font-weight: 700;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 6px 10px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .error { color: #9a3412; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--bar);
+      padding: 12px 12px 8px;
+    }
+    h2 { font-size: 0.92rem; margin: 0 0 4px; }
+    .meta {
+      color: var(--muted);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 0.75rem;
+      margin: 0 0 10px;
+    }
+    ol { margin: 0; padding: 0; list-style: none; counter-reset: rank; }
+    li {
+      counter-increment: rank;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      margin: 0;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      line-height: 1.35;
+      background: var(--lane);
+    }
+    li::before {
+      content: counter(rank);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-weight: 600;
+      color: var(--bar);
+      padding-left: 6px;
+    }
+    .pid {
+      color: var(--muted);
+      font-family: "IBM Plex Mono", Consolas, monospace;
+      font-size: 0.72rem;
+    }
     footer { margin-top: 28px; color: var(--muted); font-size: 0.8rem; }
     @media (max-width: 720px) { form { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Local demo · ESCI sample catalog</p>
+      <h1>Semantic Product Search</h1>
+      <p class="lead">Search the judged sample catalog. Compare BM25, MiniLM, hybrid fusion, and the fine-tuned cross-encoder on the same query.</p>
+    </div>
+  </header>
   <main>
-    <p class="eyebrow">Local demo · ESCI sample catalog</p>
-    <h1>Semantic Product Search</h1>
-    <p class="lead">Search the judged sample catalog. Compare BM25, MiniLM, hybrid fusion, and the fine-tuned cross-encoder on the same query.</p>
     <form method="get" action="/">
       <input type="search" name="q" value="{{ query }}" placeholder="1/4 zip pullover women" required>
       <select name="mode">
@@ -72,7 +160,7 @@
         <p class="meta">{{ result.timings[name] }} ms · top 5 of {{ result.n_catalog }}</p>
         <ol>
           {% for row in rows %}
-          <li>{{ row.title }}<div class="pid">{{ row.product_id }}</div></li>
+          <li><div>{{ row.title }}<div class="pid">{{ row.product_id }}</div></div></li>
           {% endfor %}
         </ol>
       </section>

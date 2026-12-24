@@ -35,3 +35,8 @@
 - Flask added to `requirements.txt`.
 - No retrain. Full-test scores unchanged.
 - `pytest -q`: 8 passed.
+
+## 24 Dec 2026 — ranking console UI
+
+- Restyled `templates/index.html` as a catalog ranking console.
+- Flask `debug=False`, so restart port 5002 after the template change.

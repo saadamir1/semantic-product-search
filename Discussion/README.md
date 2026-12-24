@@ -19,3 +19,4 @@
 - README now has a Why this shape section. No new train. Full-catalog search stays out of scope.
 - Added a local Flask page that compares BM25, MiniLM, hybrid RRF, and hybrid+CE on the sample catalog, with stage latency.
 - Set aside full-catalog Amazon search, SPLADE, and a hosted demo.
+- Demo restyled as a catalog ranking console: navy bar, amber Search, numbered lanes. Same four stages.
